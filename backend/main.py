@@ -12,8 +12,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000", "https://2520724hgh.github.io"],
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["*"],  # 모든 종류의 요청 방식(GET, POST, OPTIONS 등)을 허용
+    allow_headers=["*"],  # 모든 종류의 헤더를 허용
 )
 
 def init_db():
