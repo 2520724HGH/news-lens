@@ -16,7 +16,7 @@ function App() {
 
   const fetchHistory = async () => {
     try {
-      const res = await fetch('http://localhost:8000/history');
+      const res = await fetch('https://news-lens-production-1d21.up.railway.app/history');
       const data = await res.json();
       setHistory(data);
     } catch (e) {
@@ -33,7 +33,7 @@ function App() {
     setResult(null);
     setJudgment('');
     try {
-      const res = await fetch('http://localhost:8000/analyze', {
+      const res = await fetch('https://news-lens-production-1d21.up.railway.app/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text }),
@@ -49,7 +49,7 @@ function App() {
   const saveJudgment = async (judge) => {
     setJudgment(judge);
     try {
-      await fetch('http://localhost:8000/judgment', {
+      await fetch('https://news-lens-production-1d21.up.railway.app/judgment', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

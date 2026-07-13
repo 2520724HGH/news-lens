@@ -10,7 +10,7 @@ function Admin({ onBack }) {
   // 로그인
   const handleLogin = async () => {
     try {
-      const res = await fetch('http://localhost:8000/admin/login', {
+      const res = await fetch('https://news-lens-production-1d21.up.railway.app/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password }),
@@ -31,7 +31,7 @@ function Admin({ onBack }) {
   // 이력 불러오기
   const fetchHistory = async () => {
     try {
-      const res = await fetch('http://localhost:8000/admin/history');
+      const res = await fetch('https://news-lens-production-1d21.up.railway.app/admin/history');
       const data = await res.json();
       setHistory(data);
     } catch (e) {
@@ -43,7 +43,7 @@ function Admin({ onBack }) {
   const deleteItem = async (id) => {
     if (!window.confirm('정말 삭제하시겠습니까?')) return;
     try {
-      const res = await fetch('http://localhost:8000/admin/delete', {
+      const res = await fetch('https://news-lens-production-1d21.up.railway.app/admin/delete', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password, id }),
@@ -62,7 +62,7 @@ function Admin({ onBack }) {
   const resetAll = async () => {
     if (!window.confirm('정말 전체 초기화 하시겠습니까?\n이 작업은 되돌릴 수 없습니다!')) return;
     try {
-      const res = await fetch('http://localhost:8000/admin/reset', {
+      const res = await fetch('https://news-lens-production-1d21.up.railway.app/admin/reset', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password }),
